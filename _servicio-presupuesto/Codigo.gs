@@ -7,7 +7,13 @@
 // en Implementar → Gestionar implementaciones → editar → Versión: nueva (la dirección no cambia).
 
 var DESTINO = 'adm@massolis.com';
-var MAX_POR_HORA = 30; // tope de solicitudes por hora, contra envíos masivos
+// Topes contra envíos masivos, separados: agotar el de opiniones no bloquea los presupuestos.
+var TOPES = {
+  presupuesto: { porHora: 30, porDia: 150 },
+  opinion: { porHora: 10, porDia: 40 }
+};
+var MAX_POR_PERSONA = 4;      // envíos por hora con el mismo correo o teléfono
+var MAX_TAMANO = 20000;       // caracteres de todo el envío
 
 var SERVICIOS = {
   '01M': '01M · Mantenimiento', '02MA': '02MA · Mantenimiento Amplio', '03MAS': '03MAS · Amplio Solución',
@@ -23,18 +29,50 @@ function texto(x, max) {
   return (typeof x === 'string' ? x : '').trim().slice(0, max || 200);
 }
 
+// Para el asunto: sin saltos de línea ni caracteres de control
+function unaLinea(s) {
+  return s.replace(/[\u0000-\u001f\u007f\u2028\u2029]+/g, ' ').trim();
+}
+
 function html(s) {
   return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 
-// Tope por hora (cuenta compartida por todas las visitas y los dos formularios)
-function dentroDelLimite() {
-  var cache = CacheService.getScriptCache();
-  var clave = 'envios-' + Utilities.formatDate(new Date(), 'Etc/UTC', 'yyyyMMddHH');
-  var n = Number(cache.get(clave) || 0);
-  if (n >= MAX_POR_HORA) return false;
-  cache.put(clave, String(n + 1), 3600);
-  return true;
+function huella(s) {
+  var bytes = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, s, Utilities.Charset.UTF_8);
+  return bytes.map(function (b) { return ((b + 256) % 256).toString(16).padStart(2, '0'); }).join('').slice(0, 40);
+}
+
+// Apunta un envío y dice si cabe: 'si', 'limite' (demasiados) o 'repetido' (ya llegó el mismo en la última hora).
+// Todo con un candado, para que varios envíos a la vez no se salten el tope.
+function apuntar(tipo, personas, contenido) {
+  var candado = LockService.getScriptLock();
+  if (!candado.tryLock(10000)) return 'limite';
+  try {
+    var cache = CacheService.getScriptCache();
+    var ahora = new Date();
+    var claves = [
+      { clave: tipo + '-h-' + Utilities.formatDate(ahora, 'Etc/UTC', 'yyyyMMddHH'), tope: TOPES[tipo].porHora, dura: 3600 },
+      { clave: tipo + '-d-' + Utilities.formatDate(ahora, 'Etc/UTC', 'yyyyMMdd'), tope: TOPES[tipo].porDia, dura: 21600 }
+    ];
+    var repetido = 'r-' + huella(tipo + '|' + contenido);
+    if (cache.get(repetido)) return 'repetido';
+    personas.filter(String).forEach(function (p) {
+      claves.push({ clave: 'p-' + huella(tipo + '|' + p.toLowerCase().replace(/\s+/g, '')), tope: MAX_POR_PERSONA, dura: 3600 });
+    });
+    var cabe = claves.every(function (c) { return Number(cache.get(c.clave) || 0) < c.tope; });
+    if (!cabe) return 'limite';
+    claves.forEach(function (c) { cache.put(c.clave, String(Number(cache.get(c.clave) || 0) + 1), c.dura); });
+    cache.put(repetido, '1', 3600);
+    return 'si';
+  } finally {
+    candado.releaseLock();
+  }
+}
+
+// Si el correo no ha salido, el mismo envío se puede volver a intentar.
+function olvidar(tipo, contenido) {
+  CacheService.getScriptCache().remove('r-' + huella(tipo + '|' + contenido));
 }
 
 function tabla(datos) {
@@ -50,7 +88,9 @@ function opinion(d) {
   var estrellas = Math.round(Number(d.estrellas));
   if (!nombre || !email || comentario.length < 10 || !(estrellas >= 1 && estrellas <= 5) || d.privacidad !== true) return respuesta({ ok: false, error: 'faltan' });
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return respuesta({ ok: false, error: 'correo' });
-  if (!dentroDelLimite()) return respuesta({ ok: false, error: 'limite' });
+  var cabe = apuntar('opinion', [email], JSON.stringify([nombre, email, comentario, estrellas]));
+  if (cabe === 'repetido') return respuesta({ ok: true });
+  if (cabe !== 'si') return respuesta({ ok: false, error: 'limite' });
 
   var etiquetas = Array.isArray(d.etiquetas) ? d.etiquetas.map(function (x) { return texto(x, 40); }).filter(String).slice(0, 6).join(', ') : '';
   var datos = [
@@ -66,7 +106,7 @@ function opinion(d) {
       to: DESTINO,
       name: 'Web MASSolis',
       replyTo: email,
-      subject: 'Opinión nueva para revisar · ' + estrellas + '★ · ' + nombre,
+      subject: 'Opinión nueva para revisar · ' + estrellas + '★ · ' + unaLinea(nombre),
       body: 'Opinión nueva desde massolis.com. Antes de publicarla, comprueba que el correo es de un cliente.\n\n' +
         datos.map(function (f) { return f[0] + ': ' + f[1]; }).join('\n'),
       htmlBody: '<div style="font-family:Arial,sans-serif;font-size:14px;color:#1B2440">' +
@@ -77,6 +117,7 @@ function opinion(d) {
     });
   } catch (err) {
     console.error('No se pudo enviar la opinión: ' + err);
+    olvidar('opinion', JSON.stringify([nombre, email, comentario, estrellas]));
     return respuesta({ ok: false, error: 'envio' });
   }
   return respuesta({ ok: true });
@@ -88,7 +129,13 @@ function doGet() {
 
 function doPost(e) {
   var d;
-  try { d = JSON.parse(e.postData.contents); } catch (err) { return respuesta({ ok: false, error: 'datos' }); }
+  try {
+    var crudo = e.postData.contents;
+    if (crudo.length > MAX_TAMANO) return respuesta({ ok: false, error: 'datos' });
+    d = JSON.parse(crudo);
+  } catch (err) { return respuesta({ ok: false, error: 'datos' }); }
+  // Tiene que ser un objeto: un número, un texto, una lista o «null» no son un formulario.
+  if (d === null || typeof d !== 'object' || Array.isArray(d)) return respuesta({ ok: false, error: 'datos' });
 
   // Campo trampa: las personas no lo ven; si viene relleno es un robot. Se responde bien y no se envía nada.
   if (texto(d.web)) return respuesta({ ok: true });
@@ -101,7 +148,11 @@ function doPost(e) {
   if (!nombre || (!email && !telefono) || direccion.length < 8 || !/\d/.test(direccion) || d.privacidad !== true) return respuesta({ ok: false, error: 'faltan' });
   if (email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return respuesta({ ok: false, error: 'correo' });
 
-  if (!dentroDelLimite()) return respuesta({ ok: false, error: 'limite' });
+  var mensaje = texto(d.mensaje, 3000);
+  var contenido = JSON.stringify([nombre, email, telefono, direccion, texto(d.plan, 60), mensaje]);
+  var cabe = apuntar('presupuesto', [email, telefono], contenido);
+  if (cabe === 'repetido') return respuesta({ ok: true });
+  if (cabe !== 'si') return respuesta({ ok: false, error: 'limite' });
 
   var extras = Array.isArray(d.extras) ? d.extras.map(function (x) { return texto(x, 60); }).filter(String).slice(0, 10).join(', ') : '';
   var datos = [
@@ -114,13 +165,13 @@ function doPost(e) {
     ['Teléfono', telefono || '—'],
     ['Correo', email || '—'],
     ['Dirección', direccion],
-    ['Mensaje', texto(d.mensaje, 3000) || '—']
+    ['Mensaje', mensaje || '—']
   ];
 
   var correo = {
     to: DESTINO,
     name: 'Web MASSolis',
-    subject: 'Solicitud de presupuesto · ' + datos[0][1] + ' · ' + nombre,
+    subject: 'Solicitud de presupuesto · ' + unaLinea(datos[0][1]) + ' · ' + unaLinea(nombre),
     body: 'Nueva solicitud de presupuesto desde massolis.com.\n\n' + datos.map(function (f) { return f[0] + ': ' + f[1]; }).join('\n'),
     htmlBody: '<div style="font-family:Arial,sans-serif;font-size:14px;color:#1B2440">' +
       '<p>Nueva solicitud de presupuesto desde massolis.com.</p>' +
@@ -135,6 +186,7 @@ function doPost(e) {
     MailApp.sendEmail(correo);
   } catch (err) {
     console.error('No se pudo enviar: ' + err);
+    olvidar('presupuesto', contenido);
     return respuesta({ ok: false, error: 'envio' });
   }
   return respuesta({ ok: true });

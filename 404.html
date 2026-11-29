@@ -2,15 +2,12 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<!-- Solo se carga lo de esta web; los formularios se envían a Google Apps Script -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; manifest-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>
-  // Esta página se sirve en cualquier dirección que no existe (también en subcarpetas):
-  // la base apunta siempre a la raíz de la web, esté en /massolis-web/ (GitHub Pages) o en un dominio propio.
-  (function () {
-    var raiz = location.pathname.indexOf('/massolis-web/') === 0 ? '/massolis-web/' : '/';
-    var b = document.createElement('base'); b.href = raiz; document.head.appendChild(b);
-  })();
-</script>
+<!-- Se sirve en cualquier dirección que no existe, también en subcarpetas: todo se busca desde la raíz de la web. -->
+<base href="/">
 <title>Página no encontrada | MASSolis</title>
 <meta name="description" content="La página que buscas no existe o ha cambiado de sitio. Vuelve al inicio de MASSolis.">
 <meta name="robots" content="noindex">

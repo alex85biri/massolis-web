@@ -2,6 +2,9 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<!-- Solo se carga lo de esta web; los formularios se envían a Google Apps Script -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; manifest-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Limpieza a fondo en Sevilla para casa nueva o mudanza | MASSolis</title>
 <meta name="description" content="Limpieza General en Sevilla para empezar de cero: la primera vez o tu casa nueva antes de entrar a vivir. Electrodomésticos, techos, paredes e interior de muebles.">
@@ -22,9 +25,8 @@
 <link rel="icon" href="favicon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<link rel="preload" as="image" href="https://images.unsplash.com/photo-1733244766159-f58f4184fd38?auto=format&fit=crop&q=80&w=1100" media="(max-width: 900px)" fetchpriority="high">
-<link rel="preload" as="image" href="https://images.unsplash.com/photo-1733244766159-f58f4184fd38?auto=format&fit=crop&q=80&w=2000" media="(min-width: 901px)" fetchpriority="high">
-<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="preload" as="image" href="fotos/web/llaves-casa-1100.webp" media="(max-width: 900px)" fetchpriority="high">
+<link rel="preload" as="image" href="fotos/web/llaves-casa-2000.webp" media="(min-width: 901px)" fetchpriority="high">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -119,7 +121,7 @@
 <div class="page">
 <main id="contenido">
   <div class="frame">
-    <section class="hero hero--servicio" aria-labelledby="titulo" style="--hero-foto: url('https://images.unsplash.com/photo-1733244766159-f58f4184fd38?auto=format&fit=crop&q=80&w=2000'); --hero-foto-xl: url('https://images.unsplash.com/photo-1733244766159-f58f4184fd38?auto=format&fit=crop&q=80&w=2800'); --hero-foto-movil: url('https://images.unsplash.com/photo-1733244766159-f58f4184fd38?auto=format&fit=crop&q=80&w=1100')">
+    <section class="hero hero--servicio" aria-labelledby="titulo" style="--hero-foto: url('fotos/web/llaves-casa-2000.webp'); --hero-foto-xl: url('fotos/web/llaves-casa-2800.webp'); --hero-foto-movil: url('fotos/web/llaves-casa-1100.webp')">
       <div class="sparkles" aria-hidden="true">
         <svg style="left:70%;top:58%;--s:30px;--delay:0s" viewBox="416 0 134 127"><use href="#estrella"/></svg>
         <svg style="left:82%;top:28%;--s:20px;--delay:.9s;--d:3.2s" viewBox="416 0 134 127"><use href="#estrella"/></svg>
