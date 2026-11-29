@@ -14,6 +14,7 @@ var TOPES = {
 };
 var MAX_POR_PERSONA = 4;      // envíos por hora con el mismo correo o teléfono
 var MAX_TAMANO = 20000;       // caracteres de todo el envío
+var CLAVE_DIA = 'envios-del-dia'; // propiedad del script con el contador de hoy
 
 var SERVICIOS = {
   '01M': '01M · Mantenimiento', '02MA': '02MA · Mantenimiento Amplio', '03MAS': '03MAS · Amplio Solución',
@@ -43,36 +44,71 @@ function huella(s) {
   return bytes.map(function (b) { return ((b + 256) % 256).toString(16).padStart(2, '0'); }).join('').slice(0, 40);
 }
 
+// Contador del día (hora UTC). Va en las propiedades del script porque la caché dura 6 horas como mucho.
+// Solo guarda la fecha y dos números, siempre en la misma propiedad: el día siguiente sustituye al anterior.
+// Si no se puede leer devuelve null, y entonces tampoco se escribe: pondría el contador a uno. Si lo guardado no se
+// entiende, se empieza de nuevo.
+function contadorDeHoy(hoy) {
+  var crudo, guardado = null;
+  try { crudo = PropertiesService.getScriptProperties().getProperty(CLAVE_DIA); }
+  catch (err) { console.error('Contador del día no disponible: ' + err); return null; }
+  try { guardado = JSON.parse(crudo); }
+  catch (err) { console.error('Contador del día estropeado: ' + err); }
+  var deHoy = guardado && guardado.fecha === hoy ? guardado : {};
+  var numero = function (n) { return typeof n === 'number' && isFinite(n) && n > 0 ? Math.floor(n) : 0; };
+  return { fecha: hoy, presupuesto: numero(deHoy.presupuesto), opinion: numero(deHoy.opinion) };
+}
+
 // Apunta un envío y dice si cabe: 'si', 'limite' (demasiados) o 'repetido' (ya llegó el mismo en la última hora).
 // Todo con un candado, para que varios envíos a la vez no se salten el tope.
+// Hay dos contadores independientes: el de la hora (caché) y el del día (propiedades). Si uno falla, el envío se
+// acepta y el otro sigue poniendo límite. Si no se puede apuntar en ninguno, se rechaza: no se queda sin límite, y la
+// web ofrece entonces escribir a adm@massolis.com.
 function apuntar(tipo, personas, contenido) {
   var candado = LockService.getScriptLock();
   if (!candado.tryLock(10000)) return 'limite';
   try {
-    var cache = CacheService.getScriptCache();
     var ahora = new Date();
-    var claves = [
-      { clave: tipo + '-h-' + Utilities.formatDate(ahora, 'Etc/UTC', 'yyyyMMddHH'), tope: TOPES[tipo].porHora, dura: 3600 },
-      { clave: tipo + '-d-' + Utilities.formatDate(ahora, 'Etc/UTC', 'yyyyMMdd'), tope: TOPES[tipo].porDia, dura: 21600 }
-    ];
-    var repetido = 'r-' + huella(tipo + '|' + contenido);
-    if (cache.get(repetido)) return 'repetido';
-    personas.filter(String).forEach(function (p) {
-      claves.push({ clave: 'p-' + huella(tipo + '|' + p.toLowerCase().replace(/\s+/g, '')), tope: MAX_POR_PERSONA, dura: 3600 });
-    });
-    var cabe = claves.every(function (c) { return Number(cache.get(c.clave) || 0) < c.tope; });
-    if (!cabe) return 'limite';
-    claves.forEach(function (c) { cache.put(c.clave, String(Number(cache.get(c.clave) || 0) + 1), c.dura); });
-    cache.put(repetido, '1', 3600);
-    return 'si';
+    var dia = contadorDeHoy(Utilities.formatDate(ahora, 'Etc/UTC', 'yyyyMMdd'));
+    if (dia && dia[tipo] >= TOPES[tipo].porDia) return 'limite';
+
+    var enLaHora = false;
+    try {
+      var cache = CacheService.getScriptCache();
+      var repetido = claveRepetido(tipo, contenido);
+      if (cache.get(repetido)) return 'repetido';
+      var claves = [{ clave: tipo + '-h-' + Utilities.formatDate(ahora, 'Etc/UTC', 'yyyyMMddHH'), tope: TOPES[tipo].porHora }];
+      personas.filter(String).forEach(function (p) {
+        claves.push({ clave: 'p-' + huella(tipo + '|' + p.toLowerCase().replace(/\s+/g, '')), tope: MAX_POR_PERSONA });
+      });
+      var cabe = claves.every(function (c) { return Number(cache.get(c.clave) || 0) < c.tope; });
+      if (!cabe) return 'limite';
+      claves.forEach(function (c) { cache.put(c.clave, String(Number(cache.get(c.clave) || 0) + 1), 3600); });
+      cache.put(repetido, '1', 3600);
+      enLaHora = true;
+    } catch (err) { console.error('Contador de la hora no disponible: ' + err); }
+
+    var enElDia = false;
+    if (dia) try {
+      dia[tipo]++;
+      PropertiesService.getScriptProperties().setProperty(CLAVE_DIA, JSON.stringify(dia));
+      enElDia = true;
+    } catch (err) { console.error('Contador del día no disponible: ' + err); }
+
+    return enLaHora || enElDia ? 'si' : 'limite';
   } finally {
     candado.releaseLock();
   }
 }
 
+function claveRepetido(tipo, contenido) {
+  return 'r-' + huella(tipo + '|' + contenido);
+}
+
 // Si el correo no ha salido, el mismo envío se puede volver a intentar.
 function olvidar(tipo, contenido) {
-  CacheService.getScriptCache().remove('r-' + huella(tipo + '|' + contenido));
+  try { CacheService.getScriptCache().remove(claveRepetido(tipo, contenido)); }
+  catch (err) { console.error('No se pudo olvidar el envío: ' + err); }
 }
 
 function tabla(datos) {
