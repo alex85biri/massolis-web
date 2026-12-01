@@ -766,7 +766,7 @@
       background:
         /* Degradado azul marino en píxeles: la columna de texto queda siempre bien oscura, sea cual sea el ancho */
         linear-gradient(90deg, rgb(var(--deep-rgb) / .9) 0, rgb(var(--deep-rgb) / .82) 460px, rgb(var(--deep-rgb) / .5) 720px, rgb(var(--deep-rgb) / 0) 960px),
-        var(--hero-foto, url("https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&q=80&w=2000")) center / cover no-repeat,
+        var(--hero-foto, url("fotos/web/salon-cocina-2000.webp")) center / cover no-repeat,
         var(--navy);
     }
   /* Texto claro sobre la foto (solo en pantallas anchas) */
@@ -936,7 +936,7 @@
       padding: 72px 32px 32px; text-align: center; color: var(--white);
       background:
         linear-gradient(180deg, rgb(var(--deep-rgb) / .78) 0%, rgb(var(--deep-rgb) / .7) 55%, rgb(var(--deep-rgb) / .92) 100%),
-        url("https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=1800&q=80") center / cover no-repeat,
+        url("fotos/web/salon-claro-1800.webp") center / cover no-repeat,
         var(--navy-deep);
     }
   .eco-inner { max-width: 760px; margin: 0 auto; }
@@ -1198,7 +1198,7 @@
       .hero {
         background:
           linear-gradient(90deg, rgb(var(--deep-rgb) / .9) 0, rgb(var(--deep-rgb) / .82) 640px, rgb(var(--deep-rgb) / .5) 980px, rgb(var(--deep-rgb) / 0) 1300px),
-          var(--hero-foto-xl, url("https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&q=80&w=2800")) center / cover no-repeat,
+          var(--hero-foto-xl, url("fotos/web/salon-cocina-2800.webp")) center / cover no-repeat,
           var(--navy);
       }
     }
@@ -1237,7 +1237,7 @@
         content: ""; position: absolute; left: 0; right: 0; top: 0; height: var(--foto-h, 520px); z-index: 0;
         background:
           linear-gradient(180deg, rgb(var(--deep-rgb) / 0) 15%, rgb(var(--deep-rgb) / .78) 38%, rgb(var(--deep-rgb) / .93) 60%, var(--navy-deep) 85%),
-          var(--hero-foto-movil, url("https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&q=80&w=1100")) 30% center / cover no-repeat;
+          var(--hero-foto-movil, url("fotos/web/salon-cocina-1100.webp")) 30% center / cover no-repeat;
       }
       .hero-inner { padding: 220px 22px 28px; }
       .lead { font-size: var(--fs-lg); }
