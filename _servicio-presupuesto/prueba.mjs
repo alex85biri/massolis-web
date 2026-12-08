@@ -114,6 +114,14 @@ prueba('el asunto va en una línea y el contenido escapado', () => {
   assert.ok(!/[\r\n]/.test(s.estado.correos[0].subject))
   assert.ok(!s.estado.correos[0].htmlBody.includes('<script>'))
 })
+prueba('la solicitud llega como lista de espera, con la letra de la marca', () => {
+  const s = servicio()
+  s.enviar(presupuesto(1))
+  const c = s.estado.correos[0]
+  assert.ok(c.subject.startsWith('Lista de espera · '))
+  assert.ok(c.body.includes('lista de espera') && c.htmlBody.includes('lista de espera'))
+  assert.ok(c.htmlBody.includes('Plus Jakarta Sans') && !c.htmlBody.includes('#DCE3F0'))
+})
 prueba('el campo trampa sigue descartando sin avisar', () => {
   const s = servicio()
   assert.deepEqual(s.enviar(presupuesto(1, { web: 'x' })), { ok: true })

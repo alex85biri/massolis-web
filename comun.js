@@ -64,8 +64,8 @@
 <dialog class="presu-dialogo" id="presu-dialogo" aria-labelledby="presu-dlg-t">
   <div class="dlg-cabecera">
     <div>
-      <p class="kicker">Presupuesto gratis</p>
-      <h2 id="presu-dlg-t">Pide tu <em>presupuesto</em></h2>
+      <p class="kicker">Lista de espera</p>
+      <h2 id="presu-dlg-t">Apúntate a la <em>lista de espera</em></h2>
     </div>
     <button type="button" class="btn-icon dlg-cerrar" data-cerrar-presu aria-label="Cerrar">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
@@ -74,6 +74,7 @@
   <form class="presu-form" id="presu-form" method="dialog" novalidate>
     <!-- Campo trampa contra robots: las personas no lo ven ni lo rellenan -->
     <div class="sr-only" aria-hidden="true"><label>No rellenar <input type="text" name="web" tabindex="-1" autocomplete="off"></label></div>
+    <p class="intro">Ahora mismo no podemos atender a todo el mundo a la vez. Déjanos tus datos y entrarás en nuestra lista de espera: te llamaremos o te escribiremos por orden de llegada en cuanto tengamos un hueco, para prepararte el presupuesto.</p>
     <fieldset class="grupo">
       <legend>¿Qué necesitas?</legend>
       <div class="opciones">
@@ -151,10 +152,10 @@
       <textarea class="field" id="pr-msg" name="mensaje" maxlength="800" placeholder="Mascotas, horario preferido, zonas que más te preocupan…"></textarea>
     </div>
 
-    <label class="check privacidad"><input type="checkbox" name="privacidad" required> <span>He leído la <a href="privacidad.html" target="_blank" rel="noopener">política de privacidad</a> y acepto que MASSolis use estos datos solo para responder a mi solicitud de presupuesto.</span></label>
+    <label class="check privacidad"><input type="checkbox" name="privacidad" required> <span>He leído la <a href="privacidad.html" target="_blank" rel="noopener">política de privacidad</a> y acepto que MASSolis use estos datos solo para apuntarme en la lista de espera y responder a mi solicitud de presupuesto.</span></label>
 
     <div class="presu-enviar">
-      <button class="btn btn-lg" type="submit">Pedir presupuesto <span class="arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></button>
+      <button class="btn btn-lg" type="submit">Apuntarme a la lista de espera <span class="arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></button>
       <p class="presu-msg" id="presu-msg" role="status" aria-live="polite"></p>
     </div>
   </form>
@@ -210,9 +211,9 @@
         'Extras': d.getAll('extras').join(', ') || '—', 'Nombre': v('nombre'), 'Teléfono': tel || '—', 'Correo': email || '—',
         'Dirección': dir, 'Mensaje': v('mensaje') || '—'
       };
-      const asunto = 'Solicitud de presupuesto · ' + datos['Servicio'] + ' · ' + datos['Nombre'];
+      const asunto = 'Lista de espera · ' + datos['Servicio'] + ' · ' + datos['Nombre'];
       const boton = presu.querySelector('button[type="submit"]');
-      boton.disabled = true; msg.className = 'presu-msg'; msg.textContent = 'Enviando…';
+      boton.disabled = true; msg.className = 'presu-msg'; msg.textContent = 'Apuntándote…';
       try {
         // Sin cabecera Content-Type (va como texto): Google no acepta la consulta previa del navegador
         const r = await fetch(ENVIO_PRESUPUESTOS, {
@@ -225,7 +226,7 @@
         });
         const res = await r.json();
         if (!r.ok || !res.ok) throw new Error(res.error || r.status);
-        presu.reset(); msg.textContent = '¡Gracias, ' + datos['Nombre'].split(' ')[0] + '! Hemos recibido tu solicitud y te responderemos muy pronto.';
+        presu.reset(); msg.textContent = '¡Gracias, ' + datos['Nombre'].split(' ')[0] + '! Ya estás en la lista de espera. Te avisaremos en cuanto tengamos un hueco.';
       } catch (err) {
         msg.className = 'presu-msg err';
         msg.innerHTML = 'No se ha podido enviar. Inténtalo de nuevo en unos minutos o escríbenos a <a href="mailto:adm@massolis.com?subject=' +

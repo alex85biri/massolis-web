@@ -2,6 +2,8 @@
 // Vive en Google Apps Script, en la cuenta adm@massolis.com (Google Workspace de la empresa),
 // publicado como «Aplicación web» (se ejecuta como adm@, acceso: cualquier usuario).
 // Recibe la solicitud de presupuesto o la opinión desde la web y la envía por correo a adm@massolis.com.
+// Desde el 8/12/2026 la solicitud de presupuesto es una LISTA DE ESPERA (pedido del usuario: ahora no se puede atender a
+// todos): el aviso llega con el asunto «Lista de espera · …» y las personas se atienden por orden de llegada.
 // Las opiniones llegan con el correo de quien la escribe, para comprobar que es cliente antes de publicarla.
 // Si se cambia este archivo, hay que pegarlo en el proyecto de Apps Script y publicar una versión nueva
 // en Implementar → Gestionar implementaciones → editar → Versión: nueva (la dirección no cambia).
@@ -112,9 +114,10 @@ function olvidar(tipo, contenido) {
 }
 
 function tabla(datos) {
-  return '<table style="border-collapse:collapse;border:1px solid #DCE3F0">' + datos.map(function (f) {
-    return '<tr><th style="text-align:left;padding:6px 12px;background:#EEF3FB;color:#0E1F4D;vertical-align:top">' + f[0] +
-      '</th><td style="padding:6px 12px;white-space:pre-wrap">' + html(f[1]) + '</td></tr>';
+  // Colores de la marca (zona-de-trabajo/correos-de-marca.md): recuadro #E9EEF7 con borde #D7DEEC
+  return '<table style="border-collapse:collapse;border:1px solid #D7DEEC;max-width:600px">' + datos.map(function (f) {
+    return '<tr><th style="text-align:left;padding:6px 12px;background:#E9EEF7;color:#0A1638;vertical-align:top;border-bottom:1px solid #D7DEEC">' + f[0] +
+      '</th><td style="padding:6px 12px;white-space:pre-wrap;border-bottom:1px solid #D7DEEC">' + html(f[1]) + '</td></tr>';
   }).join('') + '</table>';
 }
 
@@ -145,7 +148,7 @@ function opinion(d) {
       subject: 'Opinión nueva para revisar · ' + estrellas + '★ · ' + unaLinea(nombre),
       body: 'Opinión nueva desde massolis.com. Antes de publicarla, comprueba que el correo es de un cliente.\n\n' +
         datos.map(function (f) { return f[0] + ': ' + f[1]; }).join('\n'),
-      htmlBody: '<div style="font-family:Arial,sans-serif;font-size:14px;color:#1B2440">' +
+      htmlBody: '<div style="font-family:\'Plus Jakarta Sans\',\'Segoe UI\',Helvetica,Arial,sans-serif;font-size:15px;line-height:1.6;color:#1B2440;max-width:600px">' +
         '<p>Opinión nueva desde massolis.com. <b>Antes de publicarla, comprueba que el correo es de un cliente.</b></p>' +
         tabla(datos) +
         '<p>Si quieres preguntarle algo, pulsa «Responder»: el correo irá a ' + html(email) + '. ' +
@@ -207,13 +210,16 @@ function doPost(e) {
   var correo = {
     to: DESTINO,
     name: 'Web MASSolis',
-    subject: 'Solicitud de presupuesto · ' + unaLinea(datos[0][1]) + ' · ' + unaLinea(nombre),
-    body: 'Nueva solicitud de presupuesto desde massolis.com.\n\n' + datos.map(function (f) { return f[0] + ': ' + f[1]; }).join('\n'),
-    htmlBody: '<div style="font-family:Arial,sans-serif;font-size:14px;color:#1B2440">' +
-      '<p>Nueva solicitud de presupuesto desde massolis.com.</p>' +
+    subject: 'Lista de espera · ' + unaLinea(datos[0][1]) + ' · ' + unaLinea(nombre),
+    body: 'Nueva persona en la lista de espera desde massolis.com (solicitud de presupuesto).\n' +
+      'En la web se le ha dicho que la llamaremos o le escribiremos por orden de llegada en cuanto haya un hueco.\n\n' +
+      datos.map(function (f) { return f[0] + ': ' + f[1]; }).join('\n'),
+    htmlBody: '<div style="font-family:\'Plus Jakarta Sans\',\'Segoe UI\',Helvetica,Arial,sans-serif;font-size:15px;line-height:1.6;color:#1B2440;max-width:600px">' +
+      '<p style="margin:0 0 14px"><b style="color:#0A1638">Nueva persona en la lista de espera</b> desde massolis.com (solicitud de presupuesto).</p>' +
+      '<p style="margin:0 0 14px">En la web se le ha dicho que la llamaremos o le escribiremos por orden de llegada en cuanto haya un hueco.</p>' +
       tabla(datos) +
-      (email ? '<p>Para responder, pulsa «Responder»: el correo irá a ' + html(email) + '.</p>'
-             : '<p>La persona no ha dejado correo: llámala al teléfono indicado.</p>') +
+      (email ? '<p style="margin:14px 0 0">Para responder, pulsa «Responder»: el correo irá a ' + html(email) + '.</p>'
+             : '<p style="margin:14px 0 0">La persona no ha dejado correo: llámala al teléfono indicado.</p>') +
       '</div>'
   };
   if (email) correo.replyTo = email;
