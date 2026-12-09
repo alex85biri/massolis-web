@@ -204,13 +204,13 @@
     }
   a { color: inherit; text-decoration: none; }
   img { display: block; max-width: 100%; }
-  h1 {
+  h1, .titulo-h1 {
       margin-top: 22px;
       font-size: var(--fs-h1);
       line-height: 1.04; font-weight: 800; letter-spacing: -.035em;
       color: var(--navy-deep);
     }
-  h1 .accent { color: var(--sky); display: block; }
+  h1 .accent, .titulo-h1 .accent { color: var(--sky); display: block; }
   h2 { margin-top: 12px; font-size: var(--fs-h2); line-height: 1.1; letter-spacing: var(--tracking-tight); color: var(--navy-deep); max-width: 680px; }
   html.dlg-abierto { overflow: hidden; }
   /* ---------- Segunda referencia: acentos serif, pasos, lista, formatos, círculo ---------- */
@@ -772,8 +772,8 @@
   /* Texto claro sobre la foto (solo en pantallas anchas) */
   .hero .eyebrow { color: rgb(var(--white-rgb) / .85); }
   .hero .eyebrow::after { background: rgb(var(--white-rgb) / .5); }
-  .hero h1 { color: var(--white); text-shadow: 0 2px 30px rgb(var(--deep-rgb) / .5); }
-  .hero h1 .accent { color: var(--sky-200); }
+  .hero h1, .hero .titulo-h1 { color: var(--white); text-shadow: 0 2px 30px rgb(var(--deep-rgb) / .5); }
+  .hero h1 .accent, .hero .titulo-h1 .accent { color: var(--sky-200); }
   .hero .lead { color: var(--white); text-shadow: 0 1px 16px rgb(var(--deep-rgb) / .6); }
   .hero .badge { border-color: rgb(var(--white-rgb) / .3); }
   .hero .badge svg, .hero .badge b { color: var(--white); }
@@ -784,6 +784,8 @@
       font-size: var(--fs-2xs); font-weight: 600; letter-spacing: .22em; text-transform: uppercase;
       color: var(--muted);
     }
+  /* El h1 de la portada y de las páginas de servicio es el titular pequeño (eyebrow): mismo aspecto que antes */
+  h1.eyebrow { margin-top: 0; line-height: normal; text-shadow: none; }
   .eyebrow::after { content: ""; flex: 0 1 120px; min-width: 24px; height: 1px; background: var(--line-strong); }
   .lead { margin-top: 22px; font-size: var(--fs-xl); line-height: 1.55; color: var(--text-soft); max-width: 460px; }
   .hero .btn { margin-top: 30px; }
