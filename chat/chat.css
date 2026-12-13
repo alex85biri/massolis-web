@@ -45,8 +45,9 @@
 .chat-cabecera h2 em { font-size: 1.14em; }
 .chat-cabecera p { margin-top: 2px; font-size: var(--fs-sm); color: var(--muted-on-dark); }
 .chat-cabecera .btn-icon:focus-visible { outline: 3px solid var(--sky-200); outline-offset: 2px; }
-.chat-sello { display: grid; place-items: center; flex: none; width: 46px; height: 46px; border-radius: 50%; background: var(--white); }
-.chat-sello svg { width: 27px; height: auto; }
+/* Blanca, como la del botón: el destello azul del logo no se vería sobre el azul marino */
+.chat-sello { display: grid; place-items: center; flex: none; width: 40px; height: 40px; }
+.chat-sello svg { width: 34px; height: auto; overflow: visible; color: var(--white); animation-name: titila-logo; }
 
 .chat-cuerpo { position: relative; padding: 20px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
 .chat-cuerpo:focus { outline: none; }
@@ -102,7 +103,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .chat-estrella, .chat-boton-ico::before, .chat-boton-ico svg, .chat-boton-ico svg + svg, .chat[open] { animation: none; }
+  .chat-estrella, .chat-sello svg, .chat-boton-ico::before, .chat-boton-ico svg, .chat-boton-ico svg + svg, .chat[open] { animation: none; }
   .chat-estrella { color: var(--sky); }
   .chat-boton { transition: none; }
 }
