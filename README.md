@@ -38,6 +38,6 @@ Auditoría WCAG 2.2 AA con revisión automática (axe-core, Lighthouse) y manual
 | `aviso-legal.html`, `privacidad.html`, `cookies.html` | Información legal |
 | `estilos.css` | Sistema de diseño y estilos de todas las páginas |
 | `comun.js` | Cabecera, menús y ventana de presupuesto, compartidos por la portada y las páginas de servicio |
-| `chat/` | Chat: botón (`boton.js`), ventana (`ventana.js`), buscador (`buscar.js`), estilos (`chat.css`) y **preguntas y respuestas (`preguntas.js`)** |
+| `chat/` | Chat: botón (`boton.js`), ventana (`ventana.js`), buscador (`buscar.js`), ajuste al teclado del móvil (`teclado.js`), estilos (`chat.css`) y **preguntas y respuestas (`preguntas.js`)** |
 | `enlaces.js` | Enlaces internos sin «#» en la dirección |
 | `_servicio-presupuesto/Codigo.gs` | Script de Google Apps Script que recibe el formulario |

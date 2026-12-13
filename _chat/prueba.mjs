@@ -4,6 +4,7 @@ import { readFileSync, readdirSync, existsSync } from 'node:fs'
 import assert from 'node:assert/strict'
 import { preguntas, sinRespuesta, habituales, temas, textos, saludo } from '../chat/preguntas.js'
 import { busca, normaliza, distancia } from '../chat/buscar.js'
+import { sigueTeclado } from '../chat/teclado.js'
 
 const raiz = new URL('../', import.meta.url)
 const lee = f => readFileSync(new URL(f, raiz), 'utf8')
@@ -113,7 +114,7 @@ prueba('lo que no tiene que ver no se contesta, y saluda y se despide', () => {
 
 prueba('todas las páginas cargan el chat una vez, y el chat no guarda ni envía nada', () => {
   for (const f of paginas) assert.equal((lee(f).match(/<script src="chat\/boton\.js\?v=[\d-]+" defer><\/script>/g) || []).length, 1, f)
-  const codigo = ['boton.js', 'ventana.js', 'buscar.js'].map(f => lee('chat/' + f)).join('\n')
+  const codigo = ['boton.js', 'ventana.js', 'buscar.js', 'teclado.js'].map(f => lee('chat/' + f)).join('\n')
   assert.ok(!/localStorage|sessionStorage|document\.cookie|fetch\(|XMLHttpRequest|sendBeacon|WebSocket/.test(codigo))
 })
 
@@ -121,6 +122,56 @@ prueba('compara bien las palabras', () => {
   assert.equal(normaliza('¿CUÁNTO, cuesta?'), 'cuanto cuesta')
   assert.equal(distancia('ozno', 'ozon'), 1)
   assert.equal(distancia('presi', 'preci'), 1)
+})
+
+// Un iPhone de mentira: la zona visible cambia de alto (height) y de sitio (offsetTop), como cuando sale el teclado
+function iphone(alto) {
+  const estilo = new Map(), clases = new Set()
+  const chat = {
+    style: { setProperty: (n, v) => estilo.set(n, v), removeProperty: n => estilo.delete(n) },
+    classList: { toggle: (c, si) => (si ? clases.add(c) : clases.delete(c)), remove: (...cs) => cs.forEach(c => clases.delete(c)) },
+  }
+  const vista = Object.assign(new EventTarget(), { offsetTop: 0, height: alto, scale: 1 })
+  const suelta = sigueTeclado(chat, vista, () => alto)
+  return {
+    suelta,
+    pasa: (evento, cambios) => { Object.assign(vista, cambios); vista.dispatchEvent(new Event(evento)) },
+    get ventana() { return [estilo.get('--chat-arriba'), estilo.get('--chat-alto'), [...clases].join(' ')] },
+  }
+}
+prueba('con el teclado abierto la ventana ocupa justo lo que queda a la vista, y al cerrarlo vuelve a su sitio', () => {
+  const t = iphone(660)
+  assert.deepEqual(t.ventana, ['0px', '660px', ''])
+  t.pasa('resize', { height: 386 })                       // sale el teclado
+  t.pasa('scroll', { offsetTop: 274 })                    // y el iPhone empuja la página: la cabecera no puede irse con ella
+  assert.deepEqual(t.ventana, ['274px', '386px', 'con-teclado'])
+  t.pasa('scroll', { offsetTop: 120 })
+  assert.deepEqual(t.ventana, ['120px', '386px', 'con-teclado'])
+  t.pasa('resize', { height: 660, offsetTop: 0 })         // se cierra
+  assert.deepEqual(t.ventana, ['0px', '660px', ''])
+  t.pasa('resize', { height: 600 })                       // la barra del navegador no es un teclado
+  assert.deepEqual(t.ventana, ['0px', '600px', ''])
+})
+prueba('con el móvil tumbado se queda en lo imprescindible, y al ampliar con los dedos o cerrar el chat no deja restos', () => {
+  const t = iphone(340)
+  t.pasa('resize', { height: 140, offsetTop: 200 })
+  assert.deepEqual(t.ventana, ['200px', '140px', 'con-teclado con-poco-sitio'])
+  t.pasa('resize', { height: 70, scale: 2 })
+  assert.deepEqual(t.ventana, [undefined, undefined, ''])
+  t.pasa('resize', { height: 140, scale: 1 })
+  t.suelta()
+  assert.deepEqual(t.ventana, [undefined, undefined, ''])
+  t.pasa('resize', { height: 100 })
+  assert.deepEqual(t.ventana, [undefined, undefined, ''])
+})
+prueba('la ventana usa esas medidas y esconde la página de detrás', () => {
+  const css = lee('chat/chat.css')
+  assert.match(css, /\.chat \{ inset: var\(--chat-arriba, 0px\) 0 auto;[^}]*height: var\(--chat-alto, 100dvh\)/)
+  assert.match(css, /\.chat-entero body > :not\(\.chat\) \{ visibility: hidden; \}/)
+  assert.match(lee('chat/ventana.js'), /sueltaTeclado = sigueTeclado\(chat\)/)
+  // El tamaño «móvil» es el mismo en el código y en los estilos
+  const movil = lee('chat/ventana.js').match(/const movil = matchMedia\('(.+?)'\)/)[1]
+  assert.ok(css.includes(`@media ${movil} {`), movil)
 })
 
 if (fallos) { console.log(`${fallos} pruebas han fallado.`); process.exit(1) }

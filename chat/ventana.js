@@ -2,10 +2,12 @@
 // Todo ocurre en el navegador: no se guarda ni se envía nada de lo que se escribe.
 import { CORREO, saludo, habituales, temas, preguntas, textos } from './preguntas.js'
 import { busca } from './buscar.js'
+import { sigueTeclado } from './teclado.js'
 
 const ESTRELLA = '<svg class="chat-estrella" viewBox="416 0 134 127" aria-hidden="true"><path fill="currentColor" d="M482.893 0L489.493 56.79L549.559 63.0297L489.493 69.2693L482.893 126.059L476.293 69.2693L416.227 63.0297L476.293 56.79L482.893 0Z"/></svg>'
 const porId = Object.fromEntries(preguntas.map(p => [p.id, p]))
-const movil = matchMedia('(max-width: 640px)')
+// Los mismos tamaños que en chat.css: móvil de pie o tumbado
+const movil = matchMedia('(max-width: 640px), (max-width: 950px) and (max-height: 500px) and (pointer: coarse)')
 const tactil = matchMedia('(pointer: coarse)')
 const quieto = matchMedia('(prefers-reduced-motion: reduce)')
 
@@ -170,13 +172,27 @@ formulario.addEventListener('submit', e => {
 
 // ── Abrir y cerrar ───────────────────────────────────────────────────────────
 // En el ordenador queda en la esquina y la página se puede seguir usando; en el móvil ocupa toda la pantalla
+const raiz = document.documentElement
+let sueltaTeclado, alturaPagina
 function muestra() {
-  if (movil.matches) { document.documentElement.classList.add('dlg-abierto'); chat.showModal() } else chat.show()
+  alturaPagina = scrollY
+  if (movil.matches) { raiz.classList.add('dlg-abierto', 'chat-entero'); chat.showModal() } else chat.show()
+  sueltaTeclado = sigueTeclado(chat)
+}
+function oculta() {
+  sueltaTeclado()
+  const entero = raiz.classList.contains('chat-entero')
+  raiz.classList.remove('dlg-abierto', 'chat-entero')
+  chat.close()
+  if (entero) recolocaPagina()
+}
+// Para enseñar el campo, el iPhone puede mover la página de detrás: se deja donde estaba
+function recolocaPagina() {
+  if (scrollY !== alturaPagina) scrollTo({ top: alturaPagina, behavior: 'instant' })
 }
 function cierra() {
   if (!chat.open) return
-  document.documentElement.classList.remove('dlg-abierto')
-  chat.close()
+  oculta()
   boton.hidden = false
   boton.setAttribute('aria-expanded', 'false')
   boton.focus({ preventScroll: true })
@@ -196,11 +212,16 @@ export function abre(desde) {
 chat.querySelector('.chat-cerrar').addEventListener('click', cierra)
 chat.addEventListener('cancel', e => { e.preventDefault(); cierra() })                     // Escape en el móvil
 chat.addEventListener('keydown', e => { if (e.key === 'Escape') { e.preventDefault(); cierra() } })
+campo.addEventListener('blur', () => { if (raiz.classList.contains('chat-entero')) recolocaPagina() })
+// En el móvil solo se desliza la conversación: ni la página de detrás ni la ventana entera. Con dos dedos se puede ampliar
+chat.addEventListener('touchmove', e => {
+  if (!raiz.classList.contains('chat-entero') || e.touches.length > 1 || visualViewport?.scale > 1.01 || e.target === campo) return
+  if (!cuerpo.contains(e.target) || cuerpo.scrollHeight <= cuerpo.clientHeight) e.preventDefault()
+}, { passive: false })
 movil.addEventListener('change', () => {                                                   // al girar la pantalla o ampliar
   if (!chat.open) return
   const foco = chat.contains(document.activeElement) ? document.activeElement : null
-  document.documentElement.classList.remove('dlg-abierto')
-  chat.close(); muestra(); foco?.focus({ preventScroll: true })
+  oculta(); muestra(); foco?.focus({ preventScroll: true })
 })
 // Al abrir la lista de espera, o ir a una sección desde el móvil, el chat se quita de en medio
 chat.addEventListener('click', e => {

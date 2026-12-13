@@ -1,5 +1,5 @@
 // Botón del chat, en todas las páginas. Es lo único del chat que se carga al entrar: la ventana y las respuestas
-// (ventana.js, buscar.js y preguntas.js) solo se piden cuando alguien va a abrirlo, para no hacer más lenta la web.
+// (ventana.js, buscar.js, teclado.js y preguntas.js) solo se piden cuando alguien va a abrirlo, para no hacer más lenta la web.
 // Al cambiar algo del chat, subir la fecha ?v= de esta línea en todas las páginas: vale también para los demás archivos.
 (() => {
   const version = new URL(document.currentScript.src).search;
