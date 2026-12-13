@@ -12,13 +12,11 @@
   boton.className = 'chat-boton';
   boton.setAttribute('aria-haspopup', 'dialog');
   boton.setAttribute('aria-expanded', 'false');
-  // El globo lleva dentro la estrella del logo, con su mismo destello
+  // La estrella del logo y otra pequeña, como los brillos de la portada. El viewBox es cuadrado y tiene la estrella justo en el centro
+  const ESTRELLA = '<svg viewBox="416.2 -3.7 133.4 133.4"><path fill="currentColor" d="M482.893 0L489.493 56.79L549.559 63.0297L489.493 69.2693L482.893 126.059L476.293 69.2693L416.227 63.0297L476.293 56.79L482.893 0Z"/></svg>';
   boton.innerHTML = `
     <span class="chat-boton-txt">¿Tienes dudas?</span>
-    <span class="chat-boton-ico" aria-hidden="true">
-      <svg viewBox="0 0 48 48"><path class="chat-globo" d="M24 6C13 6 5 13.2 5 22.4c0 5.2 2.6 9.8 6.7 12.8L10 43l8.6-4.9c1.7.4 3.5.6 5.4.6 11 0 19-7.2 19-16.3S35 6 24 6Z"/></svg>
-      <svg class="chat-estrella" viewBox="416 0 134 127"><path fill="currentColor" d="M482.893 0L489.493 56.79L549.559 63.0297L489.493 69.2693L482.893 126.059L476.293 69.2693L416.227 63.0297L476.293 56.79L482.893 0Z"/></svg>
-    </span>
+    <span class="chat-boton-ico" aria-hidden="true">${ESTRELLA}${ESTRELLA}</span>
     <span class="sr-only">Abrir el chat</span>`;
 
   const trae = () => import('./ventana.js' + version);
