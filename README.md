@@ -16,6 +16,7 @@ Diseño y prototipos desde junio de 2026, de Marian López Solís y Gustavo Tapi
 - **Tipografías servidas desde la propia web** (`fonts/`), sin Google Fonts ni otros servicios externos de letras.
 - **Sin cookies ni analítica.**
 - **Formulario de presupuesto sin servidor propio:** se envía a un script de Google Apps Script (`_servicio-presupuesto/Codigo.gs`) que lo valida, limita los envíos y lo manda por correo a la empresa.
+- **Chat de preguntas frecuentes sin inteligencia artificial:** respuestas ya escritas (`chat/preguntas.js`) y un buscador propio que entiende faltas y palabras sin tilde. Funciona en el navegador: no guarda ni envía nada, y solo se descarga al abrirlo. Pruebas: `node _chat/prueba.mjs`.
 
 ## Posicionamiento
 
@@ -37,5 +38,6 @@ Auditoría WCAG 2.2 AA con revisión automática (axe-core, Lighthouse) y manual
 | `aviso-legal.html`, `privacidad.html`, `cookies.html` | Información legal |
 | `estilos.css` | Sistema de diseño y estilos de todas las páginas |
 | `comun.js` | Cabecera, menús y ventana de presupuesto, compartidos por la portada y las páginas de servicio |
+| `chat/` | Chat: botón (`boton.js`), ventana (`ventana.js`), buscador (`buscar.js`), estilos (`chat.css`) y **preguntas y respuestas (`preguntas.js`)** |
 | `enlaces.js` | Enlaces internos sin «#» en la dirección |
 | `_servicio-presupuesto/Codigo.gs` | Script de Google Apps Script que recibe el formulario |

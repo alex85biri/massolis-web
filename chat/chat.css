@@ -1,0 +1,109 @@
+/* Chat de preguntas frecuentes. Usa los colores, letras, esquinas y animaciones de estilos.css
+   (variables --… y los @keyframes destello, halo y dlg-entra); aquí no se escribe ningún color suelto. */
+
+/* La estrella del logo con su destello: azul marino que pasa a azul cielo y gira un poco */
+.chat-estrella { transform-origin: center; animation: destello 3.2s ease-in-out infinite; }
+
+/* ---------- Botón ---------- */
+.chat-boton {
+  position: fixed; z-index: 45; right: var(--gutter); bottom: var(--sp-6);   /* por debajo de la cabecera y su menú (50) */
+  display: flex; align-items: center; gap: var(--sp-3); height: 60px; padding: 0 6px 0 var(--sp-6);
+  border: 0; border-radius: var(--r-pill); background: var(--navy); color: var(--white);
+  box-shadow: 0 0 0 3px var(--white), var(--shadow-lg);   /* el borde blanco lo separa de los bloques azul marino */
+  font: var(--fw-semibold) var(--fs-md) / 1 var(--font-sans); cursor: pointer;
+  transition: background var(--dur), transform var(--dur), opacity var(--dur);
+}
+.chat-boton[hidden] { display: none; }
+.chat-boton:hover { background: var(--navy-deep); transform: translateY(-2px); }
+.chat-boton:focus-visible { outline: 3px solid var(--sky); outline-offset: 3px; }
+.chat-boton-ico { position: relative; display: grid; place-items: center; width: 48px; height: 48px; }
+.chat-boton-ico::before {   /* el halo del logo */
+  content: ""; position: absolute; inset: -6px; border-radius: 50%;
+  background: radial-gradient(circle, rgb(var(--glow-rgb) / .55), rgb(var(--glow-rgb) / 0) 68%);
+  animation: halo 3.2s ease-in-out infinite;
+}
+.chat-boton-ico > svg { grid-area: 1 / 1; position: relative; width: 42px; height: 42px; }
+.chat-boton-ico > .chat-estrella { width: 21px; height: auto; margin-bottom: 4px; }
+.chat-globo { fill: var(--white); }
+/* Cuando quedaría encima de un enlace o un botón de la página, se aparta (con el teclado sigue apareciendo) */
+.chat-boton.aparta:not(:focus-visible) { opacity: 0; pointer-events: none; }
+
+/* ---------- Ventana ---------- */
+.chat {
+  position: fixed; z-index: var(--z-overlay); inset: auto var(--gutter) var(--sp-6) auto; margin: 0; padding: 0; border: 0;
+  width: 410px; height: min(660px, calc(100dvh - 48px)); max-width: none; max-height: none; overflow: hidden;
+  border-radius: var(--r-xl); background: var(--white); color: var(--text); box-shadow: var(--shadow-lg), 0 0 0 1px var(--line);
+}
+.chat[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; animation: dlg-entra .3s var(--ease); }
+
+.chat-cabecera {
+  position: relative; display: flex; align-items: center; gap: 14px; padding: 18px 18px 18px 20px; overflow: hidden;
+  background: radial-gradient(circle at 92% -30%, rgb(var(--sky-rgb) / .6), transparent 62%) var(--navy); color: var(--white);
+}
+.chat-cabecera > div { flex: 1; min-width: 0; }
+.chat-cabecera h2 { margin: 0; max-width: none; font-size: var(--fs-2xl); line-height: var(--lh-heading); letter-spacing: -.02em; color: var(--white); }
+.chat-cabecera h2 em { font-size: 1.14em; }
+.chat-cabecera p { margin-top: 2px; font-size: var(--fs-sm); color: var(--muted-on-dark); }
+.chat-cabecera .btn-icon:focus-visible { outline: 3px solid var(--sky-200); outline-offset: 2px; }
+.chat-sello { display: grid; place-items: center; flex: none; width: 46px; height: 46px; border-radius: 50%; background: var(--white); }
+.chat-sello svg { width: 27px; height: auto; }
+
+.chat-cuerpo { position: relative; padding: 20px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
+.chat-cuerpo:focus { outline: none; }
+.chat-cuerpo:focus-visible { box-shadow: inset 0 0 0 3px rgb(var(--sky-rgb) / .55); }
+.chat-mensajes { display: grid; gap: 14px; justify-items: start; }
+.chat-msg {
+  display: grid; gap: 10px; max-width: 92%; padding: 14px 16px; border-radius: var(--r-xs) var(--r-md) var(--r-md);
+  background: var(--ice); font-size: var(--fs-md); line-height: var(--lh-body); overflow-wrap: anywhere;
+}
+.chat-msg b { font-weight: var(--fw-bold); color: var(--navy-deep); }
+.chat-msg ul { display: grid; gap: 8px; padding: 0; list-style: none; }
+/* Las viñetas son la estrella del logo, quieta */
+.chat-msg li { position: relative; padding-left: 22px; }
+.chat-msg li::before {
+  content: ""; position: absolute; left: 0; top: .38em; width: 13px; height: 13px; background: var(--sky);
+  clip-path: polygon(50% 0, 55% 45%, 100% 50%, 55% 55%, 50% 100%, 45% 55%, 0 50%, 45% 45%);
+}
+.chat-mia { justify-self: end; display: block; max-width: 84%; border-radius: var(--r-md) var(--r-md) var(--r-xs); background: var(--navy); color: var(--white); }
+.chat-escribe { display: flex; gap: 8px; padding: 14px 18px; }
+.chat-escribe svg { width: 17px; height: auto; animation-duration: 1.05s; }
+.chat-escribe svg:nth-child(2) { animation-delay: .18s; }
+.chat-escribe svg:nth-child(3) { animation-delay: .36s; }
+
+.chat-acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding-top: 2px; }
+.chat-acciones .btn { white-space: nowrap; }
+.chat-acciones .btn-ghost { background: var(--white); }
+.chat-enlace { font-size: var(--fs-base); font-weight: var(--fw-semibold); color: var(--sky-ink); text-decoration: underline; text-underline-offset: 3px; padding: 4px 0; }
+.chat-enlace:hover { color: var(--navy-deep); }
+
+.chat-opciones { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.chat-opciones:empty { display: none; }
+.chat-opciones .chip-btn { text-align: left; line-height: 1.35; border-color: var(--line-strong); }
+.chat-opciones .chip-btn:hover { background: var(--ice); border-color: var(--navy); }
+.chat-opciones .chat-todas { border-color: transparent; color: var(--sky-ink); text-decoration: underline; text-underline-offset: 3px; }
+.chat-tema { flex-basis: 100%; margin-top: 10px; font-size: var(--fs-sm); font-weight: var(--fw-bold); color: var(--navy-deep); }
+.chat-tema:first-child { margin-top: 0; }
+.chat :is(.btn, .chip-btn, .chat-enlace, .chat-enviar):focus-visible { outline: 3px solid var(--sky); outline-offset: 2px; }
+
+.chat-pie { display: grid; grid-template-columns: 1fr auto; gap: 8px 10px; padding: 14px 20px 12px; border-top: 1px solid var(--line); }
+.chat-pie .field { height: 46px; padding: 0 18px; border-radius: var(--r-pill); font-size: var(--fs-lg); }
+.chat-pie .btn-icon { width: 46px; height: 46px; border: 0; background: var(--navy); color: var(--white); }
+.chat-pie .btn-icon:hover { background: var(--navy-deep); }
+.chat-pie p { grid-column: 1 / -1; font-size: var(--fs-xs); color: var(--muted); text-align: center; }
+
+/* ---------- Móvil: solo el icono, y la ventana a toda pantalla ---------- */
+@media (max-width: 640px) {
+  .chat-boton { right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); padding: 0 6px; }
+  .chat-boton-txt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  body { padding-bottom: 76px; }   /* hueco al final: los enlaces del pie quedan por encima del botón */
+  .chat { inset: 0; width: 100vw; height: 100dvh; border-radius: 0; }
+  .chat-cabecera, .chat-cuerpo { padding-inline: 16px; }
+  .chat-pie { padding: 12px 16px calc(10px + env(safe-area-inset-bottom)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chat-estrella, .chat-boton-ico::before, .chat[open] { animation: none; }
+  .chat-estrella { color: var(--sky); }
+  .chat-boton { transition: none; }
+}
+@media print { .chat-boton, .chat { display: none !important; } }
