@@ -53,11 +53,19 @@ prueba('el texto de cada botón encuentra su propia respuesta', () => {
   todos(preguntas, p => { const r = busca(p.pregunta); return r.id !== p.id && `«${p.pregunta}» → ${r.tipo} ${r.id || ''}` })
 })
 
-prueba('contesta a todas las preguntas frecuentes que salen en la web', () => {
-  const deLaWeb = [...new Set(paginas.flatMap(f => [...lee(f).matchAll(/<summary>(.*?)<\/summary>/gs)].map(m => m[1].replace(/<span class="cat">.*?<\/span>/g, '').replace(/<[^>]+>/g, '').trim())).filter(t => t.includes('¿')))]
-  assert.ok(deLaWeb.length >= 15, `solo ha encontrado ${deLaWeb.length}`)
-  todos(deLaWeb, t => busca(t).tipo !== 'respuesta' && `«${t}» → ${busca(t).tipo}`)
-  if (process.argv.includes('--lista')) for (const t of deLaWeb) console.log(`    ${t} → ${busca(t).id}`)
+// Las preguntas que tenía la antigua sección de preguntas frecuentes de la web: el chat las sustituye y debe saber contestarlas
+const DE_LA_WEB = [
+  '¿Qué diferencia hay entre desinfectar por fricción y con ozono?', '¿Hay que salir de casa durante el ozono?', '¿Hace falta limpiar antes?',
+  '¿Cada cuánto se desinfectan los colchones?', '¿Cuánto dura cada servicio?', '¿Os encargáis de la colada y la plancha?',
+  '¿Limpiáis también el patio y las plantas?', '¿Cuidáis los materiales delicados?', '¿Vais a cambiar mis cosas de sitio?',
+  '¿Qué tareas se hacen cada cierto tiempo?', '¿Cuánto cuesta la limpieza por horas?', '¿Es como contratar a una limpiadora por horas?',
+  '¿Podéis ordenar la ropa y los armarios?', '¿Cuánto dura cada limpieza?', '¿Usáis mis productos o los vuestros?',
+  '¿Cómo limpiáis los suelos?', '¿Y las ventanas y persianas?', '¿Os adaptáis a cómo me gusta tener la casa?',
+  '¿Cuánto dura la Limpieza General?', '¿Hacéis limpieza de fin de obra?', '¿Puedo añadir la desinfección con ozono?',
+]
+prueba('contesta a todas las preguntas que tenía la sección de preguntas frecuentes', () => {
+  todos(DE_LA_WEB, t => busca(t).tipo !== 'respuesta' && `«${t}» → ${busca(t).tipo}`)
+  if (process.argv.includes('--lista')) for (const t of DE_LA_WEB) console.log(`    ${t} → ${busca(t).id}`)
 })
 
 const ENTIENDE = {

@@ -583,7 +583,6 @@
       transform: translate(-50%, -50%) scale(.4); opacity: 0;
       animation: pulso var(--d, 2.8s) ease-in-out var(--delay, 0s) infinite;
     }
-  .faq { margin-top: 36px; display: grid; gap: 12px; max-width: 860px; }
   /* Ventana emergente */
   .presu-dialogo {
       width: min(760px, calc(100vw - 32px)); max-height: min(90vh, 900px); margin: auto; padding: 0; border: 0;
@@ -727,27 +726,6 @@
   .chips input:checked + label { background: var(--white); color: var(--navy-deep); }
   .chips input:focus-visible + label { outline: 2px solid var(--sky-300); }
   .op-form .btn { justify-self: start; }
-  /* ---------- Preguntas frecuentes: columna fija + filtros + acordeón ---------- */
-  .faq-wrap { display: grid; grid-template-columns: .8fr 1.2fr; gap: 48px; align-items: start; }
-  .faq-side { position: sticky; top: 110px; }
-  .faq-side h2 em { color: var(--sky); }
-  .faq-help {
-      margin-top: 28px; padding: 22px; border-radius: var(--r-md); background: var(--ice);
-    }
-  .faq-help b { display: block; font-size: var(--fs-lg); color: var(--navy-deep); }
-  .faq-help p { margin-top: 6px; font-size: var(--fs-base); color: var(--muted); line-height: 1.5; }
-  .faq-help .btn { margin-top: 16px; }
-  .faq-filtros { display: flex; flex-wrap: wrap; gap: 8px; }
-  .faq-wrap .faq { margin-top: 18px; max-width: none; }
-  .faq details { transition: box-shadow .2s, border-color .2s; }
-  .faq details[open] { border-color: var(--line-strong); box-shadow: var(--shadow-md); }
-  .faq summary .q { display: flex; flex-direction: column; gap: 6px; }
-  .faq summary .cat {
-      width: fit-content; font-size: var(--fs-3xs); font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
-      color: var(--sky);
-    }
-  .faq details p b { color: var(--navy-deep); }
-  .faq details[hidden] { display: none; }
   /* Menú en pantallas intermedias: nada se parte en dos líneas */
   .nav a { white-space: nowrap; }
   /* Casilla de consentimiento del formulario de opinión (sobre fondo oscuro) */
@@ -1303,11 +1281,6 @@
       .feat span { font-size: var(--fs-xs); }
       .phone { width: 290px; height: 600px; }
       .phone-wrap { gap: 14px; }
-      .faq-wrap { grid-template-columns: 1fr; gap: 24px; }
-      .faq-side { position: static; }
-      .faq-help { display: none; }
-      .faq-filtros { flex-wrap: nowrap; overflow-x: auto; margin: 0 -12px; padding: 0 12px 4px; scrollbar-width: none; }
-      .faq-filtros button { flex-shrink: 0; }
       .phone-tag { position: static; max-width: none; text-align: center; }
       .op-grid .op { padding: 26px 22px; }
       .op-form-wrap { grid-template-columns: 1fr; gap: 24px; padding: 28px 20px; border-radius: var(--r-lg); }

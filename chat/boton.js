@@ -22,7 +22,7 @@
   const trae = () => import('./ventana.js' + version);
   boton.addEventListener('pointerenter', () => { trae().catch(() => {}); }, { once: true });
   boton.addEventListener('click', () => {
-    trae().then(v => v.abre(boton)).catch(() => { location.href = '/#faq'; });   // sin conexión: a las preguntas de la web
+    trae().then(v => v.abre(boton)).catch(() => { location.href = '/#contacto'; });   // sin conexión: al formulario de la web
   });
 
   // No tapa otros botones: si al parar de moverse la página queda encima de un enlace o un botón, se aparta hasta que deja de estarlo.

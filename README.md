@@ -16,12 +16,12 @@ Diseño y prototipos desde junio de 2026, de Marian López Solís y Gustavo Tapi
 - **Tipografías servidas desde la propia web** (`fonts/`), sin Google Fonts ni otros servicios externos de letras.
 - **Sin cookies ni analítica.**
 - **Formulario de presupuesto sin servidor propio:** se envía a un script de Google Apps Script (`_servicio-presupuesto/Codigo.gs`) que lo valida, limita los envíos y lo manda por correo a la empresa.
-- **Chat de preguntas frecuentes sin inteligencia artificial:** respuestas ya escritas (`chat/preguntas.js`) y un buscador propio que entiende faltas y palabras sin tilde. Funciona en el navegador: no guarda ni envía nada, y solo se descarga al abrirlo. Pruebas: `node _chat/prueba.mjs`.
+- **Chat de preguntas frecuentes sin inteligencia artificial** (sustituye a la antigua sección de preguntas frecuentes de las páginas): respuestas ya escritas (`chat/preguntas.js`) y un buscador propio que entiende faltas y palabras sin tilde. Funciona en el navegador: no guarda ni envía nada, y solo se descarga al abrirlo. Pruebas: `node _chat/prueba.mjs`.
 
 ## Posicionamiento
 
 - Páginas por servicio: [limpieza de casas](https://massolis.com/limpieza-de-casas-sevilla.html), [Limpieza General](https://massolis.com/limpieza-general-sevilla.html) y [desinfección con ozono](https://massolis.com/desinfeccion-ozono-sevilla.html).
-- Datos estructurados schema.org (`LocalBusiness`, `Service`, `BreadcrumbList`, `FAQPage`).
+- Datos estructurados schema.org (`LocalBusiness`, `Service` y `BreadcrumbList`).
 - `sitemap.xml`, `robots.txt` y `llms.txt` (resumen para buscadores con IA).
 - Alta y seguimiento en Google Search Console.
 

@@ -171,17 +171,6 @@
       setTimeout(() => { if (dlgOp.open) dlgOp.close(); document.getElementById('opiniones').scrollIntoView({ behavior: 'smooth' }); }, 1400);
     });
   }
-  // Preguntas frecuentes: filtrar por tema
-  const filtros = document.querySelector('.faq-filtros');
-  if (filtros) {
-    filtros.addEventListener('click', e => {
-      const b = e.target.closest('button'); if (!b) return;
-      filtros.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
-      document.querySelectorAll('.faq details').forEach(d => {
-        d.hidden = b.dataset.cat !== 'todas' && d.dataset.cat !== b.dataset.cat;
-      });
-    });
-  }
   // Arrastrar con el ratón los carruseles (en táctil ya se desliza con el dedo)
   const arrastrable = pista => {
     let x0 = 0, s0 = 0, movido = false, activo = false;
