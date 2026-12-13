@@ -172,11 +172,13 @@ formulario.addEventListener('submit', e => {
 // En el ordenador queda en la esquina y la página se puede seguir usando; en el móvil ocupa toda la pantalla
 function muestra() {
   if (movil.matches) { document.documentElement.classList.add('dlg-abierto'); chat.showModal() } else chat.show()
+  ajusta()
 }
 function cierra() {
   if (!chat.open) return
   document.documentElement.classList.remove('dlg-abierto')
   chat.close()
+  ajusta()
   boton.hidden = false
   boton.setAttribute('aria-expanded', 'false')
   boton.focus({ preventScroll: true })
@@ -192,6 +194,17 @@ export function abre(desde) {
   // Con ratón y teclado se puede escribir ya; con el dedo no, para que el teclado no tape las preguntas
   ;(tactil.matches ? chat.querySelector('#chat-t') : campo).focus({ preventScroll: true })
 }
+
+// En el móvil, al salir el teclado, la ventana se encoge hasta él: sin esto el iPhone deja asomar la página entre el chat y el teclado
+const vv = window.visualViewport
+function ajusta() {
+  if (!vv || !chat.open || !movil.matches) { chat.style.removeProperty('height'); chat.style.removeProperty('top'); chat.classList.remove('con-teclado'); return }
+  chat.style.height = vv.height + 'px'
+  chat.style.top = vv.offsetTop + 'px'
+  chat.classList.toggle('con-teclado', innerHeight - vv.height > 120)
+}
+vv?.addEventListener('resize', ajusta)
+vv?.addEventListener('scroll', ajusta)
 
 chat.querySelector('.chat-cerrar').addEventListener('click', cierra)
 chat.addEventListener('cancel', e => { e.preventDefault(); cierra() })                     // Escape en el móvil
