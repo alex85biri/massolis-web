@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Prueba: el botón del chat se ve en toda la portada</title>
+<!-- Abre esta página en el navegador desde la web en local (por ejemplo http://localhost:4188/_chat/recorrido.html).
+     Carga la portada en ordenador y en móvil, la recorre de arriba abajo y en cada parada comprueba que el botón del chat:
+     está, se ve entero, nada lo tapa y él no tapa ningún botón ni enlace de la página. La carpeta _chat no se publica. -->
+<style>
+  body { font: 15px/1.5 system-ui, sans-serif; margin: 24px; color: #0E1F4D; }
+  iframe { border: 1px solid #ccd; display: block; margin: 12px 0 24px; transform-origin: 0 0; }
+  .bien { color: #1a7f37; } .mal { color: #c0392b; } pre { white-space: pre-wrap; }
+</style>
+</head>
+<body>
+<h1>El botón del chat, en toda la portada</h1>
+<p id="estado">Recorriendo…</p>
+<pre id="detalle"></pre>
+<script src="recorrido.js"></script>
+</body>
+</html>

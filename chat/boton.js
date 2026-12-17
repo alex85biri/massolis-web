@@ -25,17 +25,30 @@
     trae().then(v => v.abre(boton)).catch(() => { location.href = '/#faq'; });   // sin conexión: a las preguntas de la web
   });
 
-  // No tapa otros botones: si al parar de moverse la página queda encima de un enlace o un botón, se aparta hasta que deja de estarlo.
-  // Las tarjetas grandes que son un enlace entero no cuentan: se pueden pulsar por cualquier otro sitio
+  // Siempre a la vista. Si al parar la página quedaría encima de un botón o un enlace, sube lo justo para dejarlo libre.
+  // No cuentan las filas anchas ni las tarjetas que son un enlace entero: tapa solo un trozo y se pueden pulsar por cualquier otro sitio
+  const tapa = (q, r) => {
+    const ancho = Math.min(q.right, r.right) - Math.max(q.left, r.left);
+    const alto = Math.min(q.bottom, r.bottom) - Math.max(q.top, r.top);
+    return ancho > 0 && alto > 0 && ancho * alto > q.width * q.height * 0.2;
+  };
   const mira = () => {
-    const r = boton.getBoundingClientRect();
-    if (!r.width) return;
-    const tapa = [...document.querySelectorAll('a, button, input, select, textarea, label')].some(e => {
-      if (e === boton || e.closest('dialog')) return false;
-      const q = e.getBoundingClientRect();
-      return q.width && q.height < 140 && q.left < r.right && q.right > r.left && q.top < r.bottom && q.bottom > r.top && (!e.checkVisibility || e.checkVisibility());
-    });
-    boton.classList.toggle('aparta', tapa);
+    const ahora = boton.getBoundingClientRect();
+    if (!ahora.width) return;
+    const subido = parseFloat(boton.style.getPropertyValue('--sube')) || 0;
+    const sitio = { left: ahora.left, right: ahora.right, top: ahora.top + subido, bottom: ahora.bottom + subido };   // donde va sin subir
+    const controles = [...document.querySelectorAll('a, button, input, select, textarea, label')]
+      .filter(e => e !== boton && !e.closest('dialog') && (!e.checkVisibility || e.checkVisibility()))
+      .map(e => e.getBoundingClientRect()).filter(q => q.width && q.height);
+    let sube = 0;
+    for (let vuelta = 0; vuelta < 4; vuelta++) {
+      const r = { left: sitio.left, right: sitio.right, top: sitio.top - sube, bottom: sitio.bottom - sube };
+      const debajo = controles.filter(q => tapa(q, r));
+      if (!debajo.length) break;
+      sube = Math.max(sube, ...debajo.map(q => sitio.bottom - q.top + 12));
+    }
+    if (sube > innerHeight * 0.4) sube = 0;   // tendría que subir demasiado: se queda en su sitio
+    boton.style.setProperty('--sube', Math.round(sube) + 'px');
   };
   let espera;
   const luego = () => { clearTimeout(espera); espera = setTimeout(mira, 140); };

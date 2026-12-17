@@ -16,7 +16,7 @@ Diseño y prototipos desde junio de 2026, de Marian López Solís y Gustavo Tapi
 - **Tipografías servidas desde la propia web** (`fonts/`), sin Google Fonts ni otros servicios externos de letras.
 - **Sin cookies ni analítica.**
 - **Formulario de presupuesto sin servidor propio:** se envía a un script de Google Apps Script (`_servicio-presupuesto/Codigo.gs`) que lo valida, limita los envíos y lo manda por correo a la empresa.
-- **Chat de preguntas frecuentes sin inteligencia artificial:** respuestas ya escritas (`chat/preguntas.js`) y un buscador propio que entiende faltas y palabras sin tilde. Funciona en el navegador: no guarda ni envía nada, y solo se descarga al abrirlo. Pruebas: `node _chat/prueba.mjs`.
+- **Chat de preguntas frecuentes sin inteligencia artificial:** respuestas ya escritas (`chat/preguntas.js`) y un buscador propio que entiende faltas y palabras sin tilde. Funciona en el navegador: no guarda ni envía nada, y solo se descarga al abrirlo. Pruebas: `node _chat/prueba.mjs` y, con la web en local, `_chat/recorrido.html` en el navegador (comprueba que el botón se ve en toda la portada, en ordenador y en móvil).
 
 ## Posicionamiento
 
