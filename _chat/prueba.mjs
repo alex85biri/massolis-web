@@ -83,11 +83,23 @@ const ENTIENDE = {
   materiales: ['tengo muebles de madera', 'suelo de mármol delicado', 'sofá'],
   suelos: ['cómo fregáis el suelo', 'parquet'],
   ventanas: ['limpiais cristales', 'persianas', 'bentanas'],
-  zona: ['trabajáis en triana', 'venís a dos hermanas', 'donde estais', 'en que zonas', 'vais a Mairena del Aljarafe'],
+  zona: ['trabajáis en triana', 'venís a dos hermanas', 'donde estais', 'en que zonas', 'vais a Mairena del Aljarafe', 'vais a pueblos de sevilla'],
   contacto: ['teléfono', 'tenéis whatsapp', 'quiero hablar con una persona', 'cual es vuestro correo', 'telefno'],
   personal: ['busco limpiadora por horas', 'asistenta', 'quién viene a mi casa'],
   'quienes-somos': ['quiénes sois', 'quien es la dueña'],
   opiniones: ['opiniones de clientes', 'reseñas', 'sois de confianza'],
+  horario: ['trabajáis los sábados', 'qué horario tenéis', 'venís los festivos', 'podéis venir por la tarde'],
+  pago: ['puedo pagar con tarjeta', 'aceptáis bizum', 'necesito factura', 'se puede pagar en efectivo'],
+  cambios: ['cómo cancelo', 'cambiar el dia de la limpieza', 'tenéis permanencia'],
+  'minimo-horas': ['me hacéis descuento', 'hay mínimo de horas'],
+  'ozono-dura': ['cuánto dura el ozono', 'cuántas horas tarda el ozono'],
+  'otros-espacios': ['limpiáis oficinas', 'precio para un local', 'comunidades de vecinos', 'tengo un airbnb', 'limpiáis pisos turísticos'],
+  'camas-alfombras': ['hacéis las camas', 'laváis alfombras'],
+  mascotas: ['tengo dos perros', 'tengo un gato'],
+  llaves: ['os dejo las llaves', 'tengo que estar en casa'],
+  'misma-persona': ['viene siempre la misma persona'],
+  seguro: ['y si rompéis algo', 'tenéis seguro', 'tienen seguro las chicas'],
+  empleo: ['queréis mi curriculum', 'buscáis personal', 'busco trabajo'],
   privacidad: ['guardáis mis datos', 'cookies', 'eres un robot'],
 }
 prueba('entiende las preguntas como las escribe la gente, con faltas y sin tildes', () => {
@@ -97,8 +109,7 @@ prueba('entiende las preguntas como las escribe la gente, con faltas y sin tilde
   })
 })
 
-const NO_SABE = ['limpiáis oficinas', 'precio para un local', 'comunidades de vecinos', 'tengo un airbnb', 'queréis mi curriculum', 'buscáis personal', 'cuál es el sueldo', 'tengo dos perros', 'puedo pagar con tarjeta', 'aceptáis bizum',
-  'cómo cancelo', 'cambiar el dia de la limpieza', 'y si rompéis algo', 'tenéis seguro', 'os dejo las llaves', 'tengo que estar en casa', 'viene siempre la misma persona', 'trabajáis los sábados', 'qué horario tenéis', 'limpiáis piscinas', 'hacéis las camas', 'quitáis cucarachas', 'necesito factura', 'me hacéis descuento', 'cuánto dura el ozono', 'hay mínimo de horas', 'tienen seguro las chicas', 'habláis inglés']
+const NO_SABE = ['cuál es el sueldo', 'limpiáis piscinas', 'quitáis cucarachas', 'habláis inglés', 'limpiáis una clínica', 'trabajáis de noche', 'quiero poner una reclamación', 'cuántas personas vienen']
 prueba('cuando la web no lo cuenta, dice que no lo sabe en vez de contestar otra cosa', () => {
   todos(NO_SABE, t => { const r = busca(t); return r.tipo !== 'sinRespuesta' && `«${t}» → ${r.tipo} ${r.id || ''}` })
   assert.ok(sinRespuesta.every(s => !ids.has(s.id)))

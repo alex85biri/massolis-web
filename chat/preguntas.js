@@ -78,6 +78,30 @@ export const preguntas = [
     claves: ['datos', 'formulario', 'rellenar', 'que necesitais', 'que os hace falta', 'que tengo que poner'],
     ver: [{ texto: 'Política de privacidad', a: 'privacidad.html' }], espera: true, siguientes: ['cuanto-espero', 'privacidad'],
   },
+  {
+    id: 'horario', tema: 'presupuesto', pregunta: '¿Qué días y en qué horario trabajáis?',
+    respuesta: ['Trabajamos por la mañana y por la tarde. Los fines de semana y festivos atendemos **urgencias**.'],
+    claves: ['sabado', 'domingo', 'festivo', 'fin de semana', 'fines de semana', 'horario', 'que dias', 'que dias trabajais', 'por la tarde', 'venir por la tarde', 'podeis venir por la tarde', 'trabajais por la tarde', 'por la mañana', 'venir por la mañana', 'entre semana', 'urgencias'],
+    siguientes: ['minimo-horas', 'frecuencia', 'cuanto-espero'],
+  },
+  {
+    id: 'pago', tema: 'presupuesto', pregunta: '¿Cómo se paga? ¿Dais factura?',
+    respuesta: ['Por **transferencia** o **en metálico**. Siempre te damos factura o recibo.'],
+    claves: ['pago', 'pagar', 'tarjeta', 'bizum', 'transferencia', 'efectivo', 'metalico', 'factura', 'recibo', 'formas de pago', 'pagar con tarjeta'],
+    siguientes: ['precio', 'cambios', 'minimo-horas'],
+  },
+  {
+    id: 'cambios', tema: 'presupuesto', pregunta: '¿Y si tengo que cambiar o cancelar una limpieza? ¿Hay permanencia?',
+    respuesta: ['Avísanos con al menos **24 horas** de antelación. Si eres cliente fijo y no avisas a tiempo, se aplica una penalización.', 'La permanencia depende de tu contrato: si firmas por un año, es de un año.'],
+    claves: ['cancelar', 'cancelo', 'si cancelo me cobrais', 'anular', 'aplazar', 'cambiar el dia', 'cambiar la hora', 'cambiar de dia', 'cambiar la cita', 'cambiar el dia de la limpieza', 'permanencia', 'penalizacion', 'darme de baja', 'contrato'],
+    siguientes: ['pago', 'horario', 'contacto'],
+  },
+  {
+    id: 'minimo-horas', tema: 'presupuesto', pregunta: '¿Hay un mínimo de horas? ¿Hacéis descuentos?',
+    respuesta: ['Por la mañana, sí: **4 horas como mínimo**, con cualquier plan. Por la tarde somos más flexibles: de **2 a 4 horas**, según la disponibilidad que tengamos.', 'Si contratas muchas horas, como en una Limpieza General grande, podemos hacerte un descuento. Lo vemos contigo en el presupuesto.'],
+    claves: ['descuento', 'promocion', 'oferta', 'minimo', 'horas minimas', 'minimo de horas'],
+    espera: true, siguientes: ['duracion', 'precio', 'horario'],
+  },
 
   // ── Planes y servicios ─────────────────────────────────────────────────────
   {
@@ -163,7 +187,7 @@ export const preguntas = [
     id: 'ozono-fuera', tema: 'servicios', pregunta: '¿Hay que salir de casa durante el ozono?',
     respuesta: ['Sí, hay que salir: mientras el generador libera el ozono no puede haber nadie dentro, ni personas ni animales. Al terminar se ventila bien antes de volver a entrar.'],
     claves: ['salir de casa ozono', 'ozono peligroso', 'ozono toxico', 'ozono seguro', 'ozono animales', 'ozono mascotas', 'ozono perro', 'ozono gato', 'ozono niños', 'ozono bebe', 'ozono dentro', 'ventilar', 'peligroso', 'toxico', 'salir de casa', 'irme de casa', 'salir del piso'],
-    ver: [{ texto: 'Ver la desinfección', a: 'desinfeccion-ozono-sevilla.html' }], siguientes: ['ozono', 'ozono-limpiar-antes'],
+    ver: [{ texto: 'Ver la desinfección', a: 'desinfeccion-ozono-sevilla.html' }], siguientes: ['ozono-dura', 'ozono', 'ozono-limpiar-antes'],
   },
   {
     id: 'ozono-limpiar-antes', tema: 'servicios', pregunta: '¿Hace falta limpiar antes del ozono?',
@@ -212,6 +236,24 @@ export const preguntas = [
     respuesta: ['Un detalle de más que añadimos en cada visita y que no esperabas: tu ropa doblada, el lavavajillas vacío, los grifos sin cal o el colchón desinfectado. Todos los planes lo incluyen.'],
     claves: ['plus', 'plus mass', 'detalle', 'detalle extra', 'regalo', 'grifos', 'cal'],
     siguientes: ['planes', 'metodo'],
+  },
+  {
+    id: 'ozono-dura', tema: 'servicios', pregunta: '¿Cuánto dura la desinfección con ozono?',
+    respuesta: ['Cuenta con unas **24 horas sin poder entrar en casa**, según la superficie que haya que desinfectar. Si además hacemos la limpieza, el servicio completo lleva **3 días como mínimo**.'],
+    claves: ['cuanto dura el ozono', 'cuanto tarda el ozono', 'cuantas horas el ozono', 'cuantas horas tarda el ozono', 'ozono dura', 'ozono tarda', 'ozono horas', 'ozono tiempo', 'cuando puedo volver a entrar', 'volver a casa ozono'],
+    ver: [{ texto: 'Ver la desinfección', a: 'desinfeccion-ozono-sevilla.html' }], siguientes: ['ozono-fuera', 'ozono-limpiar-antes', 'ozono'],
+  },
+  {
+    id: 'otros-espacios', tema: 'servicios', pregunta: '¿Limpiáis oficinas, locales, comunidades o pisos turísticos?',
+    respuesta: ['Sí, todo: además de casas y pisos, limpiamos **oficinas, locales, comunidades y pisos turísticos**.'],
+    claves: ['oficina', 'local', 'locales', 'negocio', 'tienda', 'comunidad', 'comunidades de vecinos', 'portal', 'escalera', 'airbnb', 'turistico', 'vacacional', 'booking', 'pisos turisticos', 'precio para un local'],
+    espera: true, siguientes: ['presupuesto', 'zona', 'horario'],
+  },
+  {
+    id: 'camas-alfombras', tema: 'servicios', pregunta: '¿Hacéis las camas? ¿Laváis alfombras?',
+    respuesta: ['Sí, las dos cosas. Dinos al pedir presupuesto qué necesitas y lo tenemos en cuenta.'],
+    claves: ['cama', 'camas', 'sabanas', 'alfombra', 'lavar alfombras'],
+    espera: true, siguientes: ['colada-plancha', 'colchones', 'planes'],
   },
 
   // ── Cómo cuidamos tu casa ──────────────────────────────────────────────────
@@ -264,13 +306,25 @@ export const preguntas = [
     claves: ['metodo', 'metodo mass', 'como trabajais', 'como limpiais', 'como lo haceis', 'procedimiento', 'proceso'],
     ver: [{ texto: 'Ver el método', a: '/#metodo' }], siguientes: ['plus-mass', 'materiales', 'planes'],
   },
+  {
+    id: 'mascotas', tema: 'casa', pregunta: '¿Trabajáis en casas con mascotas?',
+    respuesta: ['Sí, sin problema. La única excepción son las serpientes.'],
+    claves: ['mascota', 'perro', 'gato', 'animales', 'serpiente'],
+    siguientes: ['ozono-fuera', 'a-tu-manera', 'productos'],
+  },
+  {
+    id: 'llaves', tema: 'casa', pregunta: '¿Tengo que estar en casa durante la limpieza?',
+    respuesta: ['No hace falta. Si nos dejas las llaves, te damos un **recibo de entrega** y acordamos contigo las horas en las que estaremos en la vivienda.'],
+    claves: ['llave', 'llaves', 'dejar las llaves', 'estar en casa', 'tengo que estar en casa', 'estar presente', 'estar yo', 'no estoy en casa', 'si no estoy'],
+    siguientes: ['misma-persona', 'seguro', 'horario'],
+  },
 
   // ── Sobre MASSolis ─────────────────────────────────────────────────────────
   {
     id: 'zona', tema: 'massolis', pregunta: '¿En qué zona trabajáis?',
-    respuesta: ['Limpiamos casas y pisos en **Sevilla**. Si tu casa está en otro municipio, escríbenos y te decimos si podemos ir.'],
+    respuesta: ['Trabajamos en **Sevilla y en todos los pueblos de la provincia**.'],
     claves: ['zona', 'sevilla', 'barrio', 'pueblo', 'provincia', 'municipio', 'aljarafe', 'triana', 'nervion', 'macarena', 'remedios', 'dos hermanas', 'mairena', 'tomares', 'bormujos', 'alcala', 'montequinto', 'desplazais', 'huelva', 'cadiz', 'cordoba', 'donde estais', 'donde trabajais', 'donde limpiais', 'vais a', 'venis a', 'ubicacion', 'direccion'],
-    correo: true, siguientes: ['presupuesto', 'contacto'],
+    espera: true, siguientes: ['presupuesto', 'horario', 'contacto'],
   },
   {
     id: 'contacto', tema: 'massolis', pregunta: '¿Cómo hablo con vosotros?',
@@ -300,6 +354,24 @@ export const preguntas = [
     ver: [{ texto: 'Ver las opiniones', a: '/#opiniones' }], siguientes: ['quienes-somos', 'contacto'],
   },
   {
+    id: 'misma-persona', tema: 'massolis', pregunta: '¿Viene siempre la misma persona?',
+    respuesta: ['Sí, siempre va la misma persona a tu casa.'],
+    claves: ['misma persona', 'misma chica', 'mismas personas', 'siempre la misma'],
+    siguientes: ['personal', 'llaves', 'seguro'],
+  },
+  {
+    id: 'seguro', tema: 'massolis', pregunta: '¿Qué pasa si se rompe algo? ¿Tenéis seguro?',
+    respuesta: ['Tenemos seguro, y está recogido en tu contrato.'],
+    claves: ['seguro de responsabilidad', 'teneis seguro', 'tienen seguro', 'seguro', 'rompe', 'romper', 'rompeis', 'roto', 'daño'],
+    siguientes: ['materiales', 'llaves', 'contacto'],
+  },
+  {
+    id: 'empleo', tema: 'massolis', pregunta: 'Busco trabajo, ¿dónde mando el currículum?',
+    respuesta: ['Envíalo a **adm@massolis.com**.'],
+    claves: ['curriculum', 'cv', 'empleo', 'vacante', 'trabajar con vosotros', 'trabajar para vosotros', 'trabajar en massolis', 'busco trabajo', 'buscais gente', 'buscais personal', 'contratais gente', 'oferta de trabajo'],
+    correo: true, siguientes: ['quienes-somos', 'contacto'],
+  },
+  {
     id: 'privacidad', tema: 'massolis', pregunta: '¿Guardáis lo que escribo aquí?',
     respuesta: ['Este chat no guarda ni envía lo que escribes: es automático, con las respuestas ya escritas, y funciona dentro de tu navegador. Al cerrar la página se borra todo. La web tampoco usa cookies.'],
     claves: ['privacidad', 'cookies', 'guardais', 'guardar', 'proteccion de datos', 'rgpd', 'mis datos', 'inteligencia artificial', 'robot', 'bot', 'ia'],
@@ -310,18 +382,13 @@ export const preguntas = [
 // Asuntos que la web no cuenta. El chat los reconoce para no contestar otra cosa: dice que no lo sabe y ofrece el correo.
 // Cuando tengamos la respuesta, se quita de aquí y se añade arriba como una pregunta más.
 export const sinRespuesta = [
-  { id: 'empresas', claves: ['oficina', 'local', 'locales', 'negocio', 'tienda', 'comunidad', 'portal', 'escalera', 'garaje', 'nave', 'colegio', 'restaurante', 'clinica'] },
-  { id: 'alquiler-turistico', claves: ['airbnb', 'turistico', 'vacacional', 'booking', 'inquilinos'] },
-  { id: 'empleo', claves: ['curriculum', 'cv', 'empleo', 'vacante', 'sueldo', 'trabajar con vosotros', 'trabajar para vosotros', 'trabajar en massolis', 'busco trabajo', 'buscais gente', 'buscais personal', 'contratais gente', 'oferta de trabajo'] },
-  { id: 'mascotas', claves: ['mascota', 'perro', 'gato', 'animales'] },
-  { id: 'pago', claves: ['pago', 'pagar', 'tarjeta', 'bizum', 'transferencia', 'efectivo', 'domiciliar', 'factura', 'fianza', 'señal'] },
-  { id: 'cambios', claves: ['cancelar', 'cancelo', 'anular', 'aplazar', 'cambiar el dia', 'cambiar la hora', 'cambiar de dia', 'cambiar la cita', 'permanencia', 'darme de baja'] },
-  { id: 'danos', claves: ['seguro de responsabilidad', 'teneis seguro', 'tienen seguro', 'rompe', 'romper', 'rompeis', 'roto', 'daño', 'reclamar', 'reclamacion', 'queja', 'garantia', 'robo'] },
-  { id: 'llaves', claves: ['llave', 'llaves', 'estar en casa', 'estar presente', 'estar yo', 'no estoy en casa', 'si no estoy'] },
-  { id: 'misma-persona', claves: ['misma persona', 'misma chica', 'mismas personas', 'siempre la misma', 'cuantas personas'] },
-  { id: 'dias', claves: ['sabado', 'domingo', 'festivo', 'fin de semana', 'fines de semana', 'noche', 'horario', 'que dias', 'por la tarde'] },
-  { id: 'otros-servicios', claves: ['piscina', 'alfombra', 'fachada', 'plaga', 'cucaracha', 'grafiti', 'cuidar niños', 'cuidar mayores', 'cocinar', 'comida', 'cama', 'sabanas', 'alergia', 'alergico', 'ingles', 'idiomas'] },
-  { id: 'condiciones', claves: ['descuento', 'promocion', 'oferta', 'minimo', 'horas minimas', 'cuanto dura el ozono', 'cuanto tarda el ozono', 'cuantas horas el ozono', 'ozono dura'] },
+  { id: 'otros-sitios', claves: ['nave', 'colegio', 'restaurante', 'garaje', 'clinica', 'inquilinos'] },
+  { id: 'sueldo', claves: ['sueldo', 'cuanto pagais'] },
+  { id: 'otros-pagos', claves: ['domiciliar', 'fianza', 'señal'] },
+  { id: 'reclamaciones', claves: ['reclamar', 'reclamacion', 'queja', 'garantia', 'robo'] },
+  { id: 'equipo', claves: ['cuantas personas'] },
+  { id: 'noche', claves: ['noche', 'por la noche'] },
+  { id: 'otros-servicios', claves: ['piscina', 'fachada', 'plaga', 'cucaracha', 'grafiti', 'cuidar niños', 'cuidar mayores', 'cocinar', 'comida', 'alergia', 'alergico', 'ingles', 'idiomas'] },
 ]
 
 export const textos = {
