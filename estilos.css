@@ -1037,6 +1037,7 @@
   .legal-destacado { margin-top: 24px; padding: 20px 24px; border-radius: var(--r-md); background: var(--ice); font-size: var(--fs-lg); line-height: 1.6; }
   .legal section { margin-top: 40px; scroll-margin-top: 24px; }
   .legal h2 { font-size: var(--fs-2xl); letter-spacing: -.02em; color: var(--navy-deep); }
+  .legal h3 { margin-top: 28px; font-size: var(--fs-xl); letter-spacing: -.01em; color: var(--navy-deep); scroll-margin-top: 24px; }
   .legal p, .legal li, .legal dd, .legal td { font-size: var(--fs-lg); line-height: 1.7; }
   .legal p, .legal ul { margin-top: 12px; }
   .legal ul { padding-left: 22px; display: grid; gap: 8px; }
