@@ -168,10 +168,12 @@ export const preguntas = [
   {
     id: 'fin-de-obra', tema: 'servicios', pregunta: '¿Hacéis limpieza de fin de obra o mudanza?',
     respuesta: [
-      'Sí. Después de una obra o una reforma hacemos una limpieza a fondo para quitar el polvo de techos, paredes, suelos y muebles, y dejar la casa lista para vivir. También si te mudas, antes de entrar.',
-      'Te damos presupuesto según los metros y cómo haya quedado la casa.',
+      'Sí. Después de una obra o una reforma, lo normal es hacerlo en **3 visitas, en días seguidos**:',
+      ['**Primera:** quitamos lo más gordo.', '**Segunda:** eliminamos los restos de pintura, cemento y similares.', '**Tercera:** rematamos y te entregamos la casa lista para vivir.'],
+      'Si quedan restos de la obra que estorben para limpiar, normalmente los retiramos, salvo que sean muy grandes o pesados.',
+      'El presupuesto depende de las horas que hagan falta y del acceso: si es difícil aparcar, descargar o mover los restos, como puede pasar en el centro, el precio por hora es algo mayor. También limpiamos si te mudas, antes de entrar.',
     ],
-    claves: ['obra', 'reforma', 'mudanza', 'mudarme', 'mudo', 'escombro', 'albañiles', 'pintores', 'fin de obra', 'entrar a vivir', 'polvo de obra'],
+    claves: ['obra', 'reforma', 'mudanza', 'mudarme', 'mudo', 'escombro', 'albañiles', 'pintores', 'fin de obra', 'entrar a vivir', 'polvo de obra', 'cemento', 'cuantas visitas', 'restos de obra'],
     ver: [{ texto: 'Ver la Limpieza General', a: 'limpieza-general-sevilla.html' }], espera: 'LG', siguientes: ['limpieza-general', 'precio'],
   },
   {
